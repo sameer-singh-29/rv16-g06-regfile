@@ -70,22 +70,21 @@ Separately, Vivado 2026.2 3-mode verification at 50 MHz (20 ns period, single-DU
 ## 5. Synthesis (out of context, ZCU104, 50 MHz)
 | LUT | FF | LUTRAM | BRAM | DSP | worst path (ns) | path description |
 |---|---|---|---|---|---|---|
-| 236 | 240 | 0 | 0 | 0 | 1.164 | FF -> rd (read path ra -> rd is 0.857 ns, 0 latches, WNS +18.771 ns) |
+| 236 | 240 | 0 | 0 | 0 | 1.086 | FF -> rd (read path ra -> rd is 0.678 ns, 0 latches, WNS +11.263 ns, WHS +3.920 ns) |
 
 ## 6. Task-specific items
-FF vs LUTRAM synthesis study (Vivado 2026.2, ZCU104 `xczu7ev-ffvc1156-2-e`, out of context, 50 MHz):
+FF vs LUTRAM synthesis study (Vivado 2026.2, ZCU104 `xczu7ev-ffvc1156-2-e`, out of context, 50 MHz, 4.0 ns I/O delays):
 
 | Implementation | LUTs (total) | LUT-RAM | FFs | Read-path delay (ns) |
 |---|---|---|---|---|
-| IMPL="FF" | 236 | 0 | 240 | 0.857 |
-| IMPL="LUTRAM" | 83 | 30 | 0 | 0.616 |
+| IMPL="FF" | 236 | 0 | 240 | 0.678 |
+| IMPL="LUTRAM" | 83 | 30 | 0 | 0.618 |
 
-We recommend keeping `IMPL="FF"` for the core. `IMPL="LUTRAM"` uses fewer LUTs, zero FFs, and has a slightly shorter read path, but `IMPL="FF"` meets 50 MHz with +18.771 ns of slack and supports synchronous reset, which is needed to match the ISS trace from reset.
+We recommend keeping `IMPL="FF"` for the core. `IMPL="LUTRAM"` uses fewer LUTs, zero FFs, and has a slightly shorter read path, but `IMPL="FF"` meets 50 MHz with +11.263 ns setup slack and +3.920 ns hold slack, and supports synchronous reset, which is needed to match the ISS trace from reset.
 
 ## 7. Known issues
 - None functional.
 - `IMPL="LUTRAM"` has no reset, so unread registers show X in simulation until written.
-- `rtl/regfile.v` uses `/* verilator lint_off WIDTH */` around `IMPL == "LUTRAM"` to suppress Verilator's width-mismatch warning on the string parameter comparison (e.g., `"FF"` vs `"LUTRAM"`).
 
 ## 8. ASIC Layout Sign-Off (SKY130 / OpenLane 2)
 RTL-to-GDS layout completed via OpenLane v2.3.10 (`sky130A` / `sky130_fd_sc_hd`, `IMPL="FF"`, `50 MHz` / `20.0 ns` clock period, `4.0 ns` input/output delay, `FP_CORE_UTIL=40`, `PL_TARGET_DENSITY_PCT=45`).
@@ -95,7 +94,7 @@ RTL-to-GDS layout completed via OpenLane v2.3.10 (`sky130A` / `sky130_fd_sc_hd`,
 | Magic DRC | 0 violations (KLayout DRC = 0, XOR = 0) | PASS |
 | Netgen LVS | 0 errors (Circuits match uniquely) | PASS |
 | Typical Setup (`nom_tt_025C_1v80`) | Worst slack +9.698 ns (WNS 0.000 ns, TNS 0.000 ns, 0 vio) | PASS |
-| Typical Hold (`nom_tt_025C_1v80`) | Worst slack +0.475 ns (WNS 0.000 ns, TNS 0.000 ns, 0 vio) | PASS |
+| Typical Hold (`nom_tt_025C_1v80`) | Worst slack +0.475 ns (THS 0.000 ns, 0 vio) | PASS |
 | Antenna Violations | 0 (0 nets/pins, 3 antenna diodes inserted) | PASS |
 | Die Area | 43,291.4 µm² (`202.775 µm x 213.495 µm`) | - |
 | Core Area | 36,434.9 µm² (`191.36 µm x 190.40 µm`) | - |

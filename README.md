@@ -30,23 +30,9 @@ Module owner for integration questions: Sameer Singh
 | dbg_data | out | 16 | debug read data (no bypass) |
 
 ## 3. Design
-```mermaid
-flowchart LR
-    WR(["we, wa, wd, clk, rst"]) -->|"posedge clk: rst / we=1, wa != 0"| REG["16x16 Storage (FF or 3x LUTRAM)"]
-    RA1(["ra1"]) --> REG
-    RA2(["ra2"]) --> REG
-    DBGA(["dbg_addr"]) --> REG
-
-    REG -->|"r1_raw"| MUX1["x0=0 / Bypass Mux (Port 1)"]
-    WR -.->|"wd (we=1, wa == ra1, ra1 != 0)"| MUX1
-    MUX1 --> RD1(["rd1"])
-
-    REG -->|"r2_raw"| MUX2["x0=0 / Bypass Mux (Port 2)"]
-    WR -.->|"wd (we=1, wa == ra2, ra2 != 0)"| MUX2
-    MUX2 --> RD2(["rd2"])
-
-    REG -->|"dbg_raw"| MUXD["x0=0 Mux (Debug, no bypass)"]
-    MUXD --> DBGD(["dbg_data"])
+```
+we, wa, wd --> [ 16x16 storage (FF or 3x LUTRAM) ] --> ra1/ra2 --> [ x0=0 / bypass mux ] --> rd1, rd2
+                                                   --> dbg_addr --> [ x0=0 mux ]         --> dbg_data
 ```
 
 Writes happen on posedge `clk` when `we=1` and `wa != 0`. Reads on `rd1` and `rd2` are combinational: `x0` always returns 0, and if `we=1` with `wa == ra` (for non-zero `ra`), `wd` is bypassed directly to the output to avoid the WB-to-ID hazard. `dbg_data` reads the stored register value with no bypass.
@@ -84,22 +70,21 @@ Separately, Vivado 2026.2 3-mode verification at 50 MHz (20 ns period, single-DU
 ## 5. Synthesis (out of context, ZCU104, 50 MHz)
 | LUT | FF | LUTRAM | BRAM | DSP | worst path (ns) | path description |
 |---|---|---|---|---|---|---|
-| 236 | 240 | 0 | 0 | 0 | 1.164 | FF -> rd (read path ra -> rd is 0.857 ns, 0 latches, WNS +18.771 ns) |
+| 236 | 240 | 0 | 0 | 0 | 1.086 | FF -> rd (read path ra -> rd is 0.678 ns, 0 latches, WNS +11.263 ns, WHS +3.920 ns) |
 
 ## 6. Task-specific items
-FF vs LUTRAM synthesis study (Vivado 2026.2, ZCU104 `xczu7ev-ffvc1156-2-e`, out of context, 50 MHz):
+FF vs LUTRAM synthesis study (Vivado 2026.2, ZCU104 `xczu7ev-ffvc1156-2-e`, out of context, 50 MHz, 4.0 ns I/O delays):
 
 | Implementation | LUTs (total) | LUT-RAM | FFs | Read-path delay (ns) |
 |---|---|---|---|---|
-| IMPL="FF" | 236 | 0 | 240 | 0.857 |
-| IMPL="LUTRAM" | 83 | 30 | 0 | 0.616 |
+| IMPL="FF" | 236 | 0 | 240 | 0.678 |
+| IMPL="LUTRAM" | 83 | 30 | 0 | 0.618 |
 
-We recommend keeping `IMPL="FF"` for the core. `IMPL="LUTRAM"` uses fewer LUTs, zero FFs, and has a slightly shorter read path, but `IMPL="FF"` meets 50 MHz with +18.771 ns of slack and supports synchronous reset, which is needed to match the ISS trace from reset.
+We recommend keeping `IMPL="FF"` for the core. `IMPL="LUTRAM"` uses fewer LUTs, zero FFs, and has a slightly shorter read path, but `IMPL="FF"` meets 50 MHz with +11.263 ns setup slack and +3.920 ns hold slack, and supports synchronous reset, which is needed to match the ISS trace from reset.
 
 ## 7. Known issues
 - None functional.
 - `IMPL="LUTRAM"` has no reset, so unread registers show X in simulation until written.
-- `rtl/regfile.v` uses `/* verilator lint_off WIDTH */` around `IMPL == "LUTRAM"` to suppress Verilator's width-mismatch warning on the string parameter comparison (e.g., `"FF"` vs `"LUTRAM"`).
 
 ## 8. ASIC Layout Sign-Off (SKY130 / OpenLane 2)
 RTL-to-GDS layout completed via OpenLane v2.3.10 (`sky130A` / `sky130_fd_sc_hd`, `IMPL="FF"`, `50 MHz` / `20.0 ns` clock period, `4.0 ns` input/output delay, `FP_CORE_UTIL=40`, `PL_TARGET_DENSITY_PCT=45`).
@@ -109,7 +94,7 @@ RTL-to-GDS layout completed via OpenLane v2.3.10 (`sky130A` / `sky130_fd_sc_hd`,
 | Magic DRC | 0 violations (KLayout DRC = 0, XOR = 0) | PASS |
 | Netgen LVS | 0 errors (Circuits match uniquely) | PASS |
 | Typical Setup (`nom_tt_025C_1v80`) | Worst slack +9.698 ns (WNS 0.000 ns, TNS 0.000 ns, 0 vio) | PASS |
-| Typical Hold (`nom_tt_025C_1v80`) | Worst slack +0.475 ns (WNS 0.000 ns, TNS 0.000 ns, 0 vio) | PASS |
+| Typical Hold (`nom_tt_025C_1v80`) | Worst slack +0.475 ns (THS 0.000 ns, 0 vio) | PASS |
 | Antenna Violations | 0 (0 nets/pins, 3 antenna diodes inserted) | PASS |
 | Die Area | 43,291.4 µm² (`202.775 µm x 213.495 µm`) | - |
 | Core Area | 36,434.9 µm² (`191.36 µm x 190.40 µm`) | - |

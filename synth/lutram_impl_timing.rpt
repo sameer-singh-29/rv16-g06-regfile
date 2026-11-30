@@ -1,10 +1,10 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version      : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-| Date              : Mon Nov 23 19:43:48 2026
+| Date              : Mon Nov 30 10:27:42 2026
 | Host              : LAPTOP-I1RM572F running 64-bit major release  (build 9200)
-| Command           : report_timing_summary -max_paths 10 -file D:/rv16_g06/rv16_g06_regfile_B_simple/synth/fpga/out/lutram_impl_timing.rpt
-| Design            : regfile_lutram_ooc
+| Command           : report_timing_summary -max_paths 10 -file D:/rv16_g06/submit_zcu104/synth/lutram_impl_timing.rpt
+| Design            : regfile
 | Device            : xczu7ev-ffvc1156
 | Speed File        : -2  PRODUCTION 1.31 12-08-2025
 | Design State      : Routed
@@ -139,10 +139,10 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-     19.251        0.000                      0                  402       -0.148      -41.684                    294                  402        9.468        0.000                       0                    60  
+     11.347        0.000                      0                  402        3.852        0.000                      0                  402        9.468        0.000                       0                    60  
 
 
-Timing constraints are not met.
+All user specified timing constraints are met.
 
 
 ------------------------------------------------------------------------------------------------
@@ -162,7 +162,7 @@ clk    {0.000 10.000}     20.000          50.000
 
 Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
 -----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-clk                19.251        0.000                      0                  402       -0.148      -41.684                    294                  402        9.468        0.000                       0                    60  
+clk                11.347        0.000                      0                  402        3.852        0.000                      0                  402        9.468        0.000                       0                    60  
 
 
 ------------------------------------------------------------------------------------------------
@@ -193,29 +193,26 @@ Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing 
 From Clock:  clk
   To Clock:  clk
 
-Setup :            0  Failing Endpoints,  Worst Slack       19.251ns,  Total Violation        0.000ns
-Hold  :          294  Failing Endpoints,  Worst Slack       -0.148ns,  Total Violation      -41.684ns
+Setup :            0  Failing Endpoints,  Worst Slack       11.347ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        3.852ns,  Total Violation        0.000ns
 PW    :            0  Failing Endpoints,  Worst Slack        9.468ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             19.251ns  (required time - arrival time)
-  Source:                 rst
+Slack (MET) :             11.347ns  (required time - arrival time)
+  Source:                 ra2[0]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMA/WE
-                            (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            rd2[2]
+                            (output port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
+  Path Type:              Max at Slow Process Corner
   Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.577ns  (logic 0.150ns (26.005%)  route 0.427ns (73.995%))
-  Logic Levels:           1  (LUT6=1)
-  Input Delay:            0.000ns
-  Clock Path Skew:        0.043ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.043ns = ( 20.043 - 20.000 ) 
-    Source Clock Delay      (SCD):    0.000ns
-    Clock Pessimism Removal (CPR):    0.000ns
+  Data Path Delay:        0.618ns  (logic 0.266ns (43.042%)  route 0.352ns (56.958%))
+  Logic Levels:           2  (LUT6=1 RAMD32=1)
+  Input Delay:            4.000ns
+  Output Delay:           4.000ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Total Input Jitter      (TIJ):    0.000ns
@@ -225,44 +222,40 @@ Slack (MET) :             19.251ns  (required time - arrival time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 f  rst (IN)
-                         net (fo=0)                   0.000     0.000    u_regfile/rst
-    SLICE_X82Y284        LUT6 (Prop_H6LUT_SLICEL_I0_O)
-                                                      0.150     0.150 r  u_regfile/g_lutram.mem1_reg_0_15_0_13_i_1/O
-                         net (fo=60, routed)          0.427     0.577    u_regfile/g_lutram.mem2_reg_0_15_0_13/WE
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMA/WE
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  ra2[0] (IN)
+                         net (fo=17, unset)           0.000     4.000    g_lutram.mem2_reg_0_15_0_13/ADDRB0
+    SLICE_X84Y291        RAMD32 (Prop_B5LUT_SLICEM_RADR0_O)
+                                                      0.167     4.167 r  g_lutram.mem2_reg_0_15_0_13/RAMB/O
+                         net (fo=1, routed)           0.352     4.519    r2_raw[2]
+    SLICE_X84Y290        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.099     4.618 r  rd2[2]_INST_0/O
+                         net (fo=0)                   0.000     4.618    rd2[2]
+                                                                      r  rd2[2] (OUT)
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       20.000    20.000 r  
-                                                      0.000    20.000 r  clk (IN)
-                         net (fo=59, unset)           0.043    20.043    u_regfile/g_lutram.mem2_reg_0_15_0_13/WCLK
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMA/CLK
-                         clock pessimism              0.000    20.043    
-                         clock uncertainty           -0.035    20.008    
-    SLICE_X84Y291        RAMD32 (Setup_A5LUT_SLICEM_CLK_WE)
-                                                     -0.180    19.828    u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMA
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -4.000    15.965    
   -------------------------------------------------------------------
-                         required time                         19.828    
-                         arrival time                          -0.577    
+                         required time                         15.965    
+                         arrival time                          -4.618    
   -------------------------------------------------------------------
-                         slack                                 19.251    
+                         slack                                 11.347    
 
-Slack (MET) :             19.251ns  (required time - arrival time)
-  Source:                 rst
+Slack (MET) :             11.375ns  (required time - arrival time)
+  Source:                 wa[0]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMA_D1/WE
-                            (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            rd1[11]
+                            (output port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
+  Path Type:              Max at Slow Process Corner
   Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.577ns  (logic 0.150ns (26.005%)  route 0.427ns (73.995%))
-  Logic Levels:           1  (LUT6=1)
-  Input Delay:            0.000ns
-  Clock Path Skew:        0.043ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.043ns = ( 20.043 - 20.000 ) 
-    Source Clock Delay      (SCD):    0.000ns
-    Clock Pessimism Removal (CPR):    0.000ns
+  Data Path Delay:        0.590ns  (logic 0.302ns (51.194%)  route 0.288ns (48.806%))
+  Logic Levels:           2  (LUT6=2)
+  Input Delay:            4.000ns
+  Output Delay:           4.000ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Total Input Jitter      (TIJ):    0.000ns
@@ -272,44 +265,40 @@ Slack (MET) :             19.251ns  (required time - arrival time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 f  rst (IN)
-                         net (fo=0)                   0.000     0.000    u_regfile/rst
-    SLICE_X82Y284        LUT6 (Prop_H6LUT_SLICEL_I0_O)
-                                                      0.150     0.150 r  u_regfile/g_lutram.mem1_reg_0_15_0_13_i_1/O
-                         net (fo=60, routed)          0.427     0.577    u_regfile/g_lutram.mem2_reg_0_15_0_13/WE
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMA_D1/WE
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[0] (IN)
+                         net (fo=68, unset)           0.000     4.000    wa[0]
+    SLICE_X83Y289        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.152     4.152 r  rd1[15]_INST_0_i_2/O
+                         net (fo=16, routed)          0.288     4.440    rd1[15]_INST_0_i_2_n_0
+    SLICE_X82Y288        LUT6 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.150     4.590 r  rd1[11]_INST_0/O
+                         net (fo=0)                   0.000     4.590    rd1[11]
+                                                                      r  rd1[11] (OUT)
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       20.000    20.000 r  
-                                                      0.000    20.000 r  clk (IN)
-                         net (fo=59, unset)           0.043    20.043    u_regfile/g_lutram.mem2_reg_0_15_0_13/WCLK
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMA_D1/CLK
-                         clock pessimism              0.000    20.043    
-                         clock uncertainty           -0.035    20.008    
-    SLICE_X84Y291        RAMD32 (Setup_A6LUT_SLICEM_CLK_WE)
-                                                     -0.180    19.828    u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMA_D1
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -4.000    15.965    
   -------------------------------------------------------------------
-                         required time                         19.828    
-                         arrival time                          -0.577    
+                         required time                         15.965    
+                         arrival time                          -4.590    
   -------------------------------------------------------------------
-                         slack                                 19.251    
+                         slack                                 11.375    
 
-Slack (MET) :             19.251ns  (required time - arrival time)
-  Source:                 rst
+Slack (MET) :             11.410ns  (required time - arrival time)
+  Source:                 ra1[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMB/WE
-                            (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            rd1[2]
+                            (output port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
+  Path Type:              Max at Slow Process Corner
   Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.577ns  (logic 0.150ns (26.005%)  route 0.427ns (73.995%))
-  Logic Levels:           1  (LUT6=1)
-  Input Delay:            0.000ns
-  Clock Path Skew:        0.043ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.043ns = ( 20.043 - 20.000 ) 
-    Source Clock Delay      (SCD):    0.000ns
-    Clock Pessimism Removal (CPR):    0.000ns
+  Data Path Delay:        0.555ns  (logic 0.271ns (48.873%)  route 0.284ns (51.127%))
+  Logic Levels:           2  (LUT4=1 LUT6=1)
+  Input Delay:            4.000ns
+  Output Delay:           4.000ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Total Input Jitter      (TIJ):    0.000ns
@@ -319,44 +308,40 @@ Slack (MET) :             19.251ns  (required time - arrival time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 f  rst (IN)
-                         net (fo=0)                   0.000     0.000    u_regfile/rst
-    SLICE_X82Y284        LUT6 (Prop_H6LUT_SLICEL_I0_O)
-                                                      0.150     0.150 r  u_regfile/g_lutram.mem1_reg_0_15_0_13_i_1/O
-                         net (fo=60, routed)          0.427     0.577    u_regfile/g_lutram.mem2_reg_0_15_0_13/WE
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMB/WE
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  ra1[3] (IN)
+                         net (fo=17, unset)           0.000     4.000    ra1[3]
+    SLICE_X83Y289        LUT4 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.122     4.122 r  rd1[15]_INST_0_i_3/O
+                         net (fo=16, routed)          0.284     4.406    rd1[15]_INST_0_i_3_n_0
+    SLICE_X82Y288        LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.149     4.555 r  rd1[2]_INST_0/O
+                         net (fo=0)                   0.000     4.555    rd1[2]
+                                                                      r  rd1[2] (OUT)
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       20.000    20.000 r  
-                                                      0.000    20.000 r  clk (IN)
-                         net (fo=59, unset)           0.043    20.043    u_regfile/g_lutram.mem2_reg_0_15_0_13/WCLK
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMB/CLK
-                         clock pessimism              0.000    20.043    
-                         clock uncertainty           -0.035    20.008    
-    SLICE_X84Y291        RAMD32 (Setup_B5LUT_SLICEM_CLK_WE)
-                                                     -0.180    19.828    u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMB
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -4.000    15.965    
   -------------------------------------------------------------------
-                         required time                         19.828    
-                         arrival time                          -0.577    
+                         required time                         15.965    
+                         arrival time                          -4.555    
   -------------------------------------------------------------------
-                         slack                                 19.251    
+                         slack                                 11.410    
 
-Slack (MET) :             19.251ns  (required time - arrival time)
-  Source:                 rst
+Slack (MET) :             11.420ns  (required time - arrival time)
+  Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMB_D1/WE
-                            (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            rd1[15]
+                            (output port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
+  Path Type:              Max at Slow Process Corner
   Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.577ns  (logic 0.150ns (26.005%)  route 0.427ns (73.995%))
-  Logic Levels:           1  (LUT6=1)
-  Input Delay:            0.000ns
-  Clock Path Skew:        0.043ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.043ns = ( 20.043 - 20.000 ) 
-    Source Clock Delay      (SCD):    0.000ns
-    Clock Pessimism Removal (CPR):    0.000ns
+  Data Path Delay:        0.544ns  (logic 0.258ns (47.397%)  route 0.286ns (52.603%))
+  Logic Levels:           2  (LUT2=1 LUT6=1)
+  Input Delay:            4.000ns
+  Output Delay:           4.000ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Total Input Jitter      (TIJ):    0.000ns
@@ -366,44 +351,40 @@ Slack (MET) :             19.251ns  (required time - arrival time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 f  rst (IN)
-                         net (fo=0)                   0.000     0.000    u_regfile/rst
-    SLICE_X82Y284        LUT6 (Prop_H6LUT_SLICEL_I0_O)
-                                                      0.150     0.150 r  u_regfile/g_lutram.mem1_reg_0_15_0_13_i_1/O
-                         net (fo=60, routed)          0.427     0.577    u_regfile/g_lutram.mem2_reg_0_15_0_13/WE
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMB_D1/WE
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    wa[3]
+    SLICE_X83Y289        LUT2 (Prop_D5LUT_SLICEM_I1_O)
+                                                      0.158     4.158 r  rd1[15]_INST_0_i_1/O
+                         net (fo=16, routed)          0.286     4.444    rd1[15]_INST_0_i_1_n_0
+    SLICE_X83Y289        LUT6 (Prop_B6LUT_SLICEM_I1_O)
+                                                      0.100     4.544 r  rd1[15]_INST_0/O
+                         net (fo=0)                   0.000     4.544    rd1[15]
+                                                                      r  rd1[15] (OUT)
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       20.000    20.000 r  
-                                                      0.000    20.000 r  clk (IN)
-                         net (fo=59, unset)           0.043    20.043    u_regfile/g_lutram.mem2_reg_0_15_0_13/WCLK
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMB_D1/CLK
-                         clock pessimism              0.000    20.043    
-                         clock uncertainty           -0.035    20.008    
-    SLICE_X84Y291        RAMD32 (Setup_B6LUT_SLICEM_CLK_WE)
-                                                     -0.180    19.828    u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMB_D1
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -4.000    15.965    
   -------------------------------------------------------------------
-                         required time                         19.828    
-                         arrival time                          -0.577    
+                         required time                         15.965    
+                         arrival time                          -4.544    
   -------------------------------------------------------------------
-                         slack                                 19.251    
+                         slack                                 11.420    
 
-Slack (MET) :             19.251ns  (required time - arrival time)
-  Source:                 rst
+Slack (MET) :             11.425ns  (required time - arrival time)
+  Source:                 ra1[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMC/WE
-                            (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            rd1[0]
+                            (output port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
+  Path Type:              Max at Slow Process Corner
   Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.577ns  (logic 0.150ns (26.005%)  route 0.427ns (73.995%))
-  Logic Levels:           1  (LUT6=1)
-  Input Delay:            0.000ns
-  Clock Path Skew:        0.043ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.043ns = ( 20.043 - 20.000 ) 
-    Source Clock Delay      (SCD):    0.000ns
-    Clock Pessimism Removal (CPR):    0.000ns
+  Data Path Delay:        0.540ns  (logic 0.247ns (45.733%)  route 0.293ns (54.267%))
+  Logic Levels:           2  (LUT4=1 LUT6=1)
+  Input Delay:            4.000ns
+  Output Delay:           4.000ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Total Input Jitter      (TIJ):    0.000ns
@@ -413,44 +394,40 @@ Slack (MET) :             19.251ns  (required time - arrival time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 f  rst (IN)
-                         net (fo=0)                   0.000     0.000    u_regfile/rst
-    SLICE_X82Y284        LUT6 (Prop_H6LUT_SLICEL_I0_O)
-                                                      0.150     0.150 r  u_regfile/g_lutram.mem1_reg_0_15_0_13_i_1/O
-                         net (fo=60, routed)          0.427     0.577    u_regfile/g_lutram.mem2_reg_0_15_0_13/WE
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMC/WE
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  ra1[3] (IN)
+                         net (fo=17, unset)           0.000     4.000    ra1[3]
+    SLICE_X83Y289        LUT4 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.122     4.122 r  rd1[15]_INST_0_i_3/O
+                         net (fo=16, routed)          0.293     4.415    rd1[15]_INST_0_i_3_n_0
+    SLICE_X83Y287        LUT6 (Prop_H6LUT_SLICEM_I5_O)
+                                                      0.125     4.540 r  rd1[0]_INST_0/O
+                         net (fo=0)                   0.000     4.540    rd1[0]
+                                                                      r  rd1[0] (OUT)
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       20.000    20.000 r  
-                                                      0.000    20.000 r  clk (IN)
-                         net (fo=59, unset)           0.043    20.043    u_regfile/g_lutram.mem2_reg_0_15_0_13/WCLK
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMC/CLK
-                         clock pessimism              0.000    20.043    
-                         clock uncertainty           -0.035    20.008    
-    SLICE_X84Y291        RAMD32 (Setup_C5LUT_SLICEM_CLK_WE)
-                                                     -0.180    19.828    u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMC
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -4.000    15.965    
   -------------------------------------------------------------------
-                         required time                         19.828    
-                         arrival time                          -0.577    
+                         required time                         15.965    
+                         arrival time                          -4.540    
   -------------------------------------------------------------------
-                         slack                                 19.251    
+                         slack                                 11.425    
 
-Slack (MET) :             19.251ns  (required time - arrival time)
-  Source:                 rst
+Slack (MET) :             11.437ns  (required time - arrival time)
+  Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMC_D1/WE
-                            (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            rd1[14]
+                            (output port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
+  Path Type:              Max at Slow Process Corner
   Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.577ns  (logic 0.150ns (26.005%)  route 0.427ns (73.995%))
-  Logic Levels:           1  (LUT6=1)
-  Input Delay:            0.000ns
-  Clock Path Skew:        0.043ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.043ns = ( 20.043 - 20.000 ) 
-    Source Clock Delay      (SCD):    0.000ns
-    Clock Pessimism Removal (CPR):    0.000ns
+  Data Path Delay:        0.527ns  (logic 0.195ns (36.978%)  route 0.332ns (63.022%))
+  Logic Levels:           2  (LUT2=1 LUT6=1)
+  Input Delay:            4.000ns
+  Output Delay:           4.000ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Total Input Jitter      (TIJ):    0.000ns
@@ -460,44 +437,40 @@ Slack (MET) :             19.251ns  (required time - arrival time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 f  rst (IN)
-                         net (fo=0)                   0.000     0.000    u_regfile/rst
-    SLICE_X82Y284        LUT6 (Prop_H6LUT_SLICEL_I0_O)
-                                                      0.150     0.150 r  u_regfile/g_lutram.mem1_reg_0_15_0_13_i_1/O
-                         net (fo=60, routed)          0.427     0.577    u_regfile/g_lutram.mem2_reg_0_15_0_13/WE
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMC_D1/WE
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    wa[3]
+    SLICE_X83Y289        LUT2 (Prop_D5LUT_SLICEM_I1_O)
+                                                      0.158     4.158 r  rd1[15]_INST_0_i_1/O
+                         net (fo=16, routed)          0.332     4.490    rd1[15]_INST_0_i_1_n_0
+    SLICE_X83Y289        LUT6 (Prop_C6LUT_SLICEM_I1_O)
+                                                      0.037     4.527 r  rd1[14]_INST_0/O
+                         net (fo=0)                   0.000     4.527    rd1[14]
+                                                                      r  rd1[14] (OUT)
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       20.000    20.000 r  
-                                                      0.000    20.000 r  clk (IN)
-                         net (fo=59, unset)           0.043    20.043    u_regfile/g_lutram.mem2_reg_0_15_0_13/WCLK
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMC_D1/CLK
-                         clock pessimism              0.000    20.043    
-                         clock uncertainty           -0.035    20.008    
-    SLICE_X84Y291        RAMD32 (Setup_C6LUT_SLICEM_CLK_WE)
-                                                     -0.180    19.828    u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMC_D1
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -4.000    15.965    
   -------------------------------------------------------------------
-                         required time                         19.828    
-                         arrival time                          -0.577    
+                         required time                         15.965    
+                         arrival time                          -4.527    
   -------------------------------------------------------------------
-                         slack                                 19.251    
+                         slack                                 11.437    
 
-Slack (MET) :             19.251ns  (required time - arrival time)
-  Source:                 rst
+Slack (MET) :             11.438ns  (required time - arrival time)
+  Source:                 wa[0]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMD/WE
-                            (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            rd1[7]
+                            (output port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
+  Path Type:              Max at Slow Process Corner
   Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.577ns  (logic 0.150ns (26.005%)  route 0.427ns (73.995%))
-  Logic Levels:           1  (LUT6=1)
-  Input Delay:            0.000ns
-  Clock Path Skew:        0.043ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.043ns = ( 20.043 - 20.000 ) 
-    Source Clock Delay      (SCD):    0.000ns
-    Clock Pessimism Removal (CPR):    0.000ns
+  Data Path Delay:        0.527ns  (logic 0.297ns (56.403%)  route 0.230ns (43.597%))
+  Logic Levels:           2  (LUT6=2)
+  Input Delay:            4.000ns
+  Output Delay:           4.000ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Total Input Jitter      (TIJ):    0.000ns
@@ -507,44 +480,40 @@ Slack (MET) :             19.251ns  (required time - arrival time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 f  rst (IN)
-                         net (fo=0)                   0.000     0.000    u_regfile/rst
-    SLICE_X82Y284        LUT6 (Prop_H6LUT_SLICEL_I0_O)
-                                                      0.150     0.150 r  u_regfile/g_lutram.mem1_reg_0_15_0_13_i_1/O
-                         net (fo=60, routed)          0.427     0.577    u_regfile/g_lutram.mem2_reg_0_15_0_13/WE
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMD/WE
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[0] (IN)
+                         net (fo=68, unset)           0.000     4.000    wa[0]
+    SLICE_X83Y289        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.152     4.152 r  rd1[15]_INST_0_i_2/O
+                         net (fo=16, routed)          0.230     4.382    rd1[15]_INST_0_i_2_n_0
+    SLICE_X83Y287        LUT6 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.145     4.527 r  rd1[7]_INST_0/O
+                         net (fo=0)                   0.000     4.527    rd1[7]
+                                                                      r  rd1[7] (OUT)
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       20.000    20.000 r  
-                                                      0.000    20.000 r  clk (IN)
-                         net (fo=59, unset)           0.043    20.043    u_regfile/g_lutram.mem2_reg_0_15_0_13/WCLK
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMD/CLK
-                         clock pessimism              0.000    20.043    
-                         clock uncertainty           -0.035    20.008    
-    SLICE_X84Y291        RAMD32 (Setup_D5LUT_SLICEM_CLK_WE)
-                                                     -0.180    19.828    u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMD
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -4.000    15.965    
   -------------------------------------------------------------------
-                         required time                         19.828    
-                         arrival time                          -0.577    
+                         required time                         15.965    
+                         arrival time                          -4.527    
   -------------------------------------------------------------------
-                         slack                                 19.251    
+                         slack                                 11.438    
 
-Slack (MET) :             19.251ns  (required time - arrival time)
-  Source:                 rst
+Slack (MET) :             11.441ns  (required time - arrival time)
+  Source:                 wa[0]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMD_D1/WE
-                            (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            rd1[13]
+                            (output port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
+  Path Type:              Max at Slow Process Corner
   Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.577ns  (logic 0.150ns (26.005%)  route 0.427ns (73.995%))
-  Logic Levels:           1  (LUT6=1)
-  Input Delay:            0.000ns
-  Clock Path Skew:        0.043ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.043ns = ( 20.043 - 20.000 ) 
-    Source Clock Delay      (SCD):    0.000ns
-    Clock Pessimism Removal (CPR):    0.000ns
+  Data Path Delay:        0.524ns  (logic 0.251ns (47.909%)  route 0.273ns (52.091%))
+  Logic Levels:           2  (LUT6=2)
+  Input Delay:            4.000ns
+  Output Delay:           4.000ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Total Input Jitter      (TIJ):    0.000ns
@@ -554,44 +523,40 @@ Slack (MET) :             19.251ns  (required time - arrival time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 f  rst (IN)
-                         net (fo=0)                   0.000     0.000    u_regfile/rst
-    SLICE_X82Y284        LUT6 (Prop_H6LUT_SLICEL_I0_O)
-                                                      0.150     0.150 r  u_regfile/g_lutram.mem1_reg_0_15_0_13_i_1/O
-                         net (fo=60, routed)          0.427     0.577    u_regfile/g_lutram.mem2_reg_0_15_0_13/WE
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMD_D1/WE
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[0] (IN)
+                         net (fo=68, unset)           0.000     4.000    wa[0]
+    SLICE_X83Y289        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.152     4.152 r  rd1[15]_INST_0_i_2/O
+                         net (fo=16, routed)          0.273     4.425    rd1[15]_INST_0_i_2_n_0
+    SLICE_X82Y288        LUT6 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.099     4.524 r  rd1[13]_INST_0/O
+                         net (fo=0)                   0.000     4.524    rd1[13]
+                                                                      r  rd1[13] (OUT)
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       20.000    20.000 r  
-                                                      0.000    20.000 r  clk (IN)
-                         net (fo=59, unset)           0.043    20.043    u_regfile/g_lutram.mem2_reg_0_15_0_13/WCLK
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMD_D1/CLK
-                         clock pessimism              0.000    20.043    
-                         clock uncertainty           -0.035    20.008    
-    SLICE_X84Y291        RAMD32 (Setup_D6LUT_SLICEM_CLK_WE)
-                                                     -0.180    19.828    u_regfile/g_lutram.mem2_reg_0_15_0_13/RAMD_D1
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -4.000    15.965    
   -------------------------------------------------------------------
-                         required time                         19.828    
-                         arrival time                          -0.577    
+                         required time                         15.965    
+                         arrival time                          -4.524    
   -------------------------------------------------------------------
-                         slack                                 19.251    
+                         slack                                 11.441    
 
-Slack (MET) :             19.251ns  (required time - arrival time)
-  Source:                 rst
+Slack (MET) :             11.448ns  (required time - arrival time)
+  Source:                 wa[0]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem2_reg_0_15_0_13/RAME/WE
-                            (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            rd1[1]
+                            (output port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
+  Path Type:              Max at Slow Process Corner
   Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.577ns  (logic 0.150ns (26.005%)  route 0.427ns (73.995%))
-  Logic Levels:           1  (LUT6=1)
-  Input Delay:            0.000ns
-  Clock Path Skew:        0.043ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.043ns = ( 20.043 - 20.000 ) 
-    Source Clock Delay      (SCD):    0.000ns
-    Clock Pessimism Removal (CPR):    0.000ns
+  Data Path Delay:        0.517ns  (logic 0.248ns (47.977%)  route 0.269ns (52.022%))
+  Logic Levels:           2  (LUT6=2)
+  Input Delay:            4.000ns
+  Output Delay:           4.000ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Total Input Jitter      (TIJ):    0.000ns
@@ -601,44 +566,40 @@ Slack (MET) :             19.251ns  (required time - arrival time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 f  rst (IN)
-                         net (fo=0)                   0.000     0.000    u_regfile/rst
-    SLICE_X82Y284        LUT6 (Prop_H6LUT_SLICEL_I0_O)
-                                                      0.150     0.150 r  u_regfile/g_lutram.mem1_reg_0_15_0_13_i_1/O
-                         net (fo=60, routed)          0.427     0.577    u_regfile/g_lutram.mem2_reg_0_15_0_13/WE
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAME/WE
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[0] (IN)
+                         net (fo=68, unset)           0.000     4.000    wa[0]
+    SLICE_X83Y289        LUT6 (Prop_H6LUT_SLICEM_I0_O)
+                                                      0.152     4.152 r  rd1[15]_INST_0_i_2/O
+                         net (fo=16, routed)          0.269     4.421    rd1[15]_INST_0_i_2_n_0
+    SLICE_X82Y288        LUT6 (Prop_C6LUT_SLICEL_I2_O)
+                                                      0.096     4.517 r  rd1[1]_INST_0/O
+                         net (fo=0)                   0.000     4.517    rd1[1]
+                                                                      r  rd1[1] (OUT)
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       20.000    20.000 r  
-                                                      0.000    20.000 r  clk (IN)
-                         net (fo=59, unset)           0.043    20.043    u_regfile/g_lutram.mem2_reg_0_15_0_13/WCLK
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAME/CLK
-                         clock pessimism              0.000    20.043    
-                         clock uncertainty           -0.035    20.008    
-    SLICE_X84Y291        RAMD32 (Setup_E5LUT_SLICEM_CLK_WE)
-                                                     -0.180    19.828    u_regfile/g_lutram.mem2_reg_0_15_0_13/RAME
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -4.000    15.965    
   -------------------------------------------------------------------
-                         required time                         19.828    
-                         arrival time                          -0.577    
+                         required time                         15.965    
+                         arrival time                          -4.517    
   -------------------------------------------------------------------
-                         slack                                 19.251    
+                         slack                                 11.448    
 
-Slack (MET) :             19.251ns  (required time - arrival time)
-  Source:                 rst
+Slack (MET) :             11.449ns  (required time - arrival time)
+  Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem2_reg_0_15_0_13/RAME_D1/WE
-                            (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            rd1[4]
+                            (output port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
+  Path Type:              Max at Slow Process Corner
   Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.577ns  (logic 0.150ns (26.005%)  route 0.427ns (73.995%))
-  Logic Levels:           1  (LUT6=1)
-  Input Delay:            0.000ns
-  Clock Path Skew:        0.043ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.043ns = ( 20.043 - 20.000 ) 
-    Source Clock Delay      (SCD):    0.000ns
-    Clock Pessimism Removal (CPR):    0.000ns
+  Data Path Delay:        0.516ns  (logic 0.305ns (59.157%)  route 0.211ns (40.843%))
+  Logic Levels:           2  (LUT2=1 LUT6=1)
+  Input Delay:            4.000ns
+  Output Delay:           4.000ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
     Total Input Jitter      (TIJ):    0.000ns
@@ -648,28 +609,27 @@ Slack (MET) :             19.251ns  (required time - arrival time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 f  rst (IN)
-                         net (fo=0)                   0.000     0.000    u_regfile/rst
-    SLICE_X82Y284        LUT6 (Prop_H6LUT_SLICEL_I0_O)
-                                                      0.150     0.150 r  u_regfile/g_lutram.mem1_reg_0_15_0_13_i_1/O
-                         net (fo=60, routed)          0.427     0.577    u_regfile/g_lutram.mem2_reg_0_15_0_13/WE
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAME_D1/WE
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    wa[3]
+    SLICE_X83Y289        LUT2 (Prop_D5LUT_SLICEM_I1_O)
+                                                      0.158     4.158 r  rd1[15]_INST_0_i_1/O
+                         net (fo=16, routed)          0.211     4.369    rd1[15]_INST_0_i_1_n_0
+    SLICE_X82Y288        LUT6 (Prop_E6LUT_SLICEL_I1_O)
+                                                      0.147     4.516 r  rd1[4]_INST_0/O
+                         net (fo=0)                   0.000     4.516    rd1[4]
+                                                                      r  rd1[4] (OUT)
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       20.000    20.000 r  
-                                                      0.000    20.000 r  clk (IN)
-                         net (fo=59, unset)           0.043    20.043    u_regfile/g_lutram.mem2_reg_0_15_0_13/WCLK
-    SLICE_X84Y291        RAMD32                                       r  u_regfile/g_lutram.mem2_reg_0_15_0_13/RAME_D1/CLK
-                         clock pessimism              0.000    20.043    
-                         clock uncertainty           -0.035    20.008    
-    SLICE_X84Y291        RAMD32 (Setup_E6LUT_SLICEM_CLK_WE)
-                                                     -0.180    19.828    u_regfile/g_lutram.mem2_reg_0_15_0_13/RAME_D1
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.035    19.965    
+                         output delay                -4.000    15.965    
   -------------------------------------------------------------------
-                         required time                         19.828    
-                         arrival time                          -0.577    
+                         required time                         15.965    
+                         arrival time                          -4.516    
   -------------------------------------------------------------------
-                         slack                                 19.251    
+                         slack                                 11.449    
 
 
 
@@ -677,17 +637,17 @@ Slack (MET) :             19.251ns  (required time - arrival time)
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
-Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
+Slack (MET) :             3.852ns  (arrival time - required time)
   Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA/WADR3
+  Destination:            g_lutram.mem1_reg_0_15_0_13/RAMA/WADR3
                             (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Slow Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
   Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
   Logic Levels:           0  
-  Input Delay:            0.000ns
+  Input Delay:            4.000ns
   Clock Path Skew:        0.057ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.057ns
     Source Clock Delay      (SCD):    0.000ns
@@ -696,36 +656,36 @@ Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 r  wa[3] (IN)
-                         net (fo=68, unset)           0.000     0.000    u_regfile/g_lutram.mem1_reg_0_15_0_13/ADDRH3
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA/WADR3
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    g_lutram.mem1_reg_0_15_0_13/ADDRH3
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMA/WADR3
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=59, unset)           0.057     0.057    u_regfile/g_lutram.mem1_reg_0_15_0_13/WCLK
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA/CLK
+                         net (fo=59, unset)           0.057     0.057    g_lutram.mem1_reg_0_15_0_13/WCLK
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMA/CLK
                          clock pessimism              0.000     0.057    
     SLICE_X83Y288        RAMD32 (Hold_A5LUT_SLICEM_CLK_WADR3)
-                                                      0.091     0.148    u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA
+                                                      0.091     0.148    g_lutram.mem1_reg_0_15_0_13/RAMA
   -------------------------------------------------------------------
                          required time                         -0.148    
-                         arrival time                           0.000    
+                         arrival time                           4.000    
   -------------------------------------------------------------------
-                         slack                                 -0.148    
+                         slack                                  3.852    
 
-Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
+Slack (MET) :             3.852ns  (arrival time - required time)
   Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA_D1/WADR3
+  Destination:            g_lutram.mem1_reg_0_15_0_13/RAMA_D1/WADR3
                             (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Slow Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
   Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
   Logic Levels:           0  
-  Input Delay:            0.000ns
+  Input Delay:            4.000ns
   Clock Path Skew:        0.057ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.057ns
     Source Clock Delay      (SCD):    0.000ns
@@ -734,36 +694,36 @@ Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 r  wa[3] (IN)
-                         net (fo=68, unset)           0.000     0.000    u_regfile/g_lutram.mem1_reg_0_15_0_13/ADDRH3
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA_D1/WADR3
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    g_lutram.mem1_reg_0_15_0_13/ADDRH3
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMA_D1/WADR3
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=59, unset)           0.057     0.057    u_regfile/g_lutram.mem1_reg_0_15_0_13/WCLK
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA_D1/CLK
+                         net (fo=59, unset)           0.057     0.057    g_lutram.mem1_reg_0_15_0_13/WCLK
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMA_D1/CLK
                          clock pessimism              0.000     0.057    
     SLICE_X83Y288        RAMD32 (Hold_A6LUT_SLICEM_CLK_WADR3)
-                                                      0.091     0.148    u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA_D1
+                                                      0.091     0.148    g_lutram.mem1_reg_0_15_0_13/RAMA_D1
   -------------------------------------------------------------------
                          required time                         -0.148    
-                         arrival time                           0.000    
+                         arrival time                           4.000    
   -------------------------------------------------------------------
-                         slack                                 -0.148    
+                         slack                                  3.852    
 
-Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
+Slack (MET) :             3.852ns  (arrival time - required time)
   Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB/WADR3
+  Destination:            g_lutram.mem1_reg_0_15_0_13/RAMB/WADR3
                             (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Slow Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
   Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
   Logic Levels:           0  
-  Input Delay:            0.000ns
+  Input Delay:            4.000ns
   Clock Path Skew:        0.057ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.057ns
     Source Clock Delay      (SCD):    0.000ns
@@ -772,36 +732,36 @@ Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 r  wa[3] (IN)
-                         net (fo=68, unset)           0.000     0.000    u_regfile/g_lutram.mem1_reg_0_15_0_13/ADDRH3
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB/WADR3
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    g_lutram.mem1_reg_0_15_0_13/ADDRH3
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMB/WADR3
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=59, unset)           0.057     0.057    u_regfile/g_lutram.mem1_reg_0_15_0_13/WCLK
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB/CLK
+                         net (fo=59, unset)           0.057     0.057    g_lutram.mem1_reg_0_15_0_13/WCLK
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMB/CLK
                          clock pessimism              0.000     0.057    
     SLICE_X83Y288        RAMD32 (Hold_B5LUT_SLICEM_CLK_WADR3)
-                                                      0.091     0.148    u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB
+                                                      0.091     0.148    g_lutram.mem1_reg_0_15_0_13/RAMB
   -------------------------------------------------------------------
                          required time                         -0.148    
-                         arrival time                           0.000    
+                         arrival time                           4.000    
   -------------------------------------------------------------------
-                         slack                                 -0.148    
+                         slack                                  3.852    
 
-Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
+Slack (MET) :             3.852ns  (arrival time - required time)
   Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB_D1/WADR3
+  Destination:            g_lutram.mem1_reg_0_15_0_13/RAMB_D1/WADR3
                             (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Slow Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
   Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
   Logic Levels:           0  
-  Input Delay:            0.000ns
+  Input Delay:            4.000ns
   Clock Path Skew:        0.057ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.057ns
     Source Clock Delay      (SCD):    0.000ns
@@ -810,36 +770,36 @@ Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 r  wa[3] (IN)
-                         net (fo=68, unset)           0.000     0.000    u_regfile/g_lutram.mem1_reg_0_15_0_13/ADDRH3
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB_D1/WADR3
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    g_lutram.mem1_reg_0_15_0_13/ADDRH3
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMB_D1/WADR3
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=59, unset)           0.057     0.057    u_regfile/g_lutram.mem1_reg_0_15_0_13/WCLK
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB_D1/CLK
+                         net (fo=59, unset)           0.057     0.057    g_lutram.mem1_reg_0_15_0_13/WCLK
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMB_D1/CLK
                          clock pessimism              0.000     0.057    
     SLICE_X83Y288        RAMD32 (Hold_B6LUT_SLICEM_CLK_WADR3)
-                                                      0.091     0.148    u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB_D1
+                                                      0.091     0.148    g_lutram.mem1_reg_0_15_0_13/RAMB_D1
   -------------------------------------------------------------------
                          required time                         -0.148    
-                         arrival time                           0.000    
+                         arrival time                           4.000    
   -------------------------------------------------------------------
-                         slack                                 -0.148    
+                         slack                                  3.852    
 
-Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
+Slack (MET) :             3.852ns  (arrival time - required time)
   Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC/WADR3
+  Destination:            g_lutram.mem1_reg_0_15_0_13/RAMC/WADR3
                             (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Slow Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
   Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
   Logic Levels:           0  
-  Input Delay:            0.000ns
+  Input Delay:            4.000ns
   Clock Path Skew:        0.057ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.057ns
     Source Clock Delay      (SCD):    0.000ns
@@ -848,36 +808,36 @@ Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 r  wa[3] (IN)
-                         net (fo=68, unset)           0.000     0.000    u_regfile/g_lutram.mem1_reg_0_15_0_13/ADDRH3
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC/WADR3
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    g_lutram.mem1_reg_0_15_0_13/ADDRH3
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMC/WADR3
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=59, unset)           0.057     0.057    u_regfile/g_lutram.mem1_reg_0_15_0_13/WCLK
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC/CLK
+                         net (fo=59, unset)           0.057     0.057    g_lutram.mem1_reg_0_15_0_13/WCLK
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMC/CLK
                          clock pessimism              0.000     0.057    
     SLICE_X83Y288        RAMD32 (Hold_C5LUT_SLICEM_CLK_WADR3)
-                                                      0.091     0.148    u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC
+                                                      0.091     0.148    g_lutram.mem1_reg_0_15_0_13/RAMC
   -------------------------------------------------------------------
                          required time                         -0.148    
-                         arrival time                           0.000    
+                         arrival time                           4.000    
   -------------------------------------------------------------------
-                         slack                                 -0.148    
+                         slack                                  3.852    
 
-Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
+Slack (MET) :             3.852ns  (arrival time - required time)
   Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC_D1/WADR3
+  Destination:            g_lutram.mem1_reg_0_15_0_13/RAMC_D1/WADR3
                             (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Slow Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
   Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
   Logic Levels:           0  
-  Input Delay:            0.000ns
+  Input Delay:            4.000ns
   Clock Path Skew:        0.057ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.057ns
     Source Clock Delay      (SCD):    0.000ns
@@ -886,36 +846,36 @@ Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 r  wa[3] (IN)
-                         net (fo=68, unset)           0.000     0.000    u_regfile/g_lutram.mem1_reg_0_15_0_13/ADDRH3
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC_D1/WADR3
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    g_lutram.mem1_reg_0_15_0_13/ADDRH3
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMC_D1/WADR3
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=59, unset)           0.057     0.057    u_regfile/g_lutram.mem1_reg_0_15_0_13/WCLK
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC_D1/CLK
+                         net (fo=59, unset)           0.057     0.057    g_lutram.mem1_reg_0_15_0_13/WCLK
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMC_D1/CLK
                          clock pessimism              0.000     0.057    
     SLICE_X83Y288        RAMD32 (Hold_C6LUT_SLICEM_CLK_WADR3)
-                                                      0.091     0.148    u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC_D1
+                                                      0.091     0.148    g_lutram.mem1_reg_0_15_0_13/RAMC_D1
   -------------------------------------------------------------------
                          required time                         -0.148    
-                         arrival time                           0.000    
+                         arrival time                           4.000    
   -------------------------------------------------------------------
-                         slack                                 -0.148    
+                         slack                                  3.852    
 
-Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
+Slack (MET) :             3.852ns  (arrival time - required time)
   Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMD/WADR3
+  Destination:            g_lutram.mem1_reg_0_15_0_13/RAMD/WADR3
                             (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Slow Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
   Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
   Logic Levels:           0  
-  Input Delay:            0.000ns
+  Input Delay:            4.000ns
   Clock Path Skew:        0.057ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.057ns
     Source Clock Delay      (SCD):    0.000ns
@@ -924,36 +884,36 @@ Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 r  wa[3] (IN)
-                         net (fo=68, unset)           0.000     0.000    u_regfile/g_lutram.mem1_reg_0_15_0_13/ADDRH3
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMD/WADR3
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    g_lutram.mem1_reg_0_15_0_13/ADDRH3
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMD/WADR3
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=59, unset)           0.057     0.057    u_regfile/g_lutram.mem1_reg_0_15_0_13/WCLK
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMD/CLK
+                         net (fo=59, unset)           0.057     0.057    g_lutram.mem1_reg_0_15_0_13/WCLK
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMD/CLK
                          clock pessimism              0.000     0.057    
     SLICE_X83Y288        RAMD32 (Hold_D5LUT_SLICEM_CLK_WADR3)
-                                                      0.091     0.148    u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMD
+                                                      0.091     0.148    g_lutram.mem1_reg_0_15_0_13/RAMD
   -------------------------------------------------------------------
                          required time                         -0.148    
-                         arrival time                           0.000    
+                         arrival time                           4.000    
   -------------------------------------------------------------------
-                         slack                                 -0.148    
+                         slack                                  3.852    
 
-Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
+Slack (MET) :             3.852ns  (arrival time - required time)
   Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMD_D1/WADR3
+  Destination:            g_lutram.mem1_reg_0_15_0_13/RAMD_D1/WADR3
                             (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Slow Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
   Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
   Logic Levels:           0  
-  Input Delay:            0.000ns
+  Input Delay:            4.000ns
   Clock Path Skew:        0.057ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.057ns
     Source Clock Delay      (SCD):    0.000ns
@@ -962,36 +922,36 @@ Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 r  wa[3] (IN)
-                         net (fo=68, unset)           0.000     0.000    u_regfile/g_lutram.mem1_reg_0_15_0_13/ADDRH3
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMD_D1/WADR3
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    g_lutram.mem1_reg_0_15_0_13/ADDRH3
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMD_D1/WADR3
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=59, unset)           0.057     0.057    u_regfile/g_lutram.mem1_reg_0_15_0_13/WCLK
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMD_D1/CLK
+                         net (fo=59, unset)           0.057     0.057    g_lutram.mem1_reg_0_15_0_13/WCLK
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAMD_D1/CLK
                          clock pessimism              0.000     0.057    
     SLICE_X83Y288        RAMD32 (Hold_D6LUT_SLICEM_CLK_WADR3)
-                                                      0.091     0.148    u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMD_D1
+                                                      0.091     0.148    g_lutram.mem1_reg_0_15_0_13/RAMD_D1
   -------------------------------------------------------------------
                          required time                         -0.148    
-                         arrival time                           0.000    
+                         arrival time                           4.000    
   -------------------------------------------------------------------
-                         slack                                 -0.148    
+                         slack                                  3.852    
 
-Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
+Slack (MET) :             3.852ns  (arrival time - required time)
   Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem1_reg_0_15_0_13/RAME/WADR3
+  Destination:            g_lutram.mem1_reg_0_15_0_13/RAME/WADR3
                             (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Slow Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
   Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
   Logic Levels:           0  
-  Input Delay:            0.000ns
+  Input Delay:            4.000ns
   Clock Path Skew:        0.057ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.057ns
     Source Clock Delay      (SCD):    0.000ns
@@ -1000,36 +960,36 @@ Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 r  wa[3] (IN)
-                         net (fo=68, unset)           0.000     0.000    u_regfile/g_lutram.mem1_reg_0_15_0_13/ADDRH3
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAME/WADR3
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    g_lutram.mem1_reg_0_15_0_13/ADDRH3
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAME/WADR3
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=59, unset)           0.057     0.057    u_regfile/g_lutram.mem1_reg_0_15_0_13/WCLK
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAME/CLK
+                         net (fo=59, unset)           0.057     0.057    g_lutram.mem1_reg_0_15_0_13/WCLK
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAME/CLK
                          clock pessimism              0.000     0.057    
     SLICE_X83Y288        RAMD32 (Hold_E5LUT_SLICEM_CLK_WADR3)
-                                                      0.091     0.148    u_regfile/g_lutram.mem1_reg_0_15_0_13/RAME
+                                                      0.091     0.148    g_lutram.mem1_reg_0_15_0_13/RAME
   -------------------------------------------------------------------
                          required time                         -0.148    
-                         arrival time                           0.000    
+                         arrival time                           4.000    
   -------------------------------------------------------------------
-                         slack                                 -0.148    
+                         slack                                  3.852    
 
-Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
+Slack (MET) :             3.852ns  (arrival time - required time)
   Source:                 wa[3]
                             (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
-  Destination:            u_regfile/g_lutram.mem1_reg_0_15_0_13/RAME_D1/WADR3
+  Destination:            g_lutram.mem1_reg_0_15_0_13/RAME_D1/WADR3
                             (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Slow Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
   Data Path Delay:        0.000ns  (logic 0.000ns (0.000%)  route 0.000ns (0.000%))
   Logic Levels:           0  
-  Input Delay:            0.000ns
+  Input Delay:            4.000ns
   Clock Path Skew:        0.057ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.057ns
     Source Clock Delay      (SCD):    0.000ns
@@ -1038,24 +998,24 @@ Slack (VIOLATED) :        -0.148ns  (arrival time - required time)
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
-                         input delay                  0.000     0.000    
-                                                      0.000     0.000 r  wa[3] (IN)
-                         net (fo=68, unset)           0.000     0.000    u_regfile/g_lutram.mem1_reg_0_15_0_13/ADDRH3
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAME_D1/WADR3
+                         input delay                  4.000     4.000    
+                                                      0.000     4.000 r  wa[3] (IN)
+                         net (fo=68, unset)           0.000     4.000    g_lutram.mem1_reg_0_15_0_13/ADDRH3
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAME_D1/WADR3
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=59, unset)           0.057     0.057    u_regfile/g_lutram.mem1_reg_0_15_0_13/WCLK
-    SLICE_X83Y288        RAMD32                                       r  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAME_D1/CLK
+                         net (fo=59, unset)           0.057     0.057    g_lutram.mem1_reg_0_15_0_13/WCLK
+    SLICE_X83Y288        RAMD32                                       r  g_lutram.mem1_reg_0_15_0_13/RAME_D1/CLK
                          clock pessimism              0.000     0.057    
     SLICE_X83Y288        RAMD32 (Hold_E6LUT_SLICEM_CLK_WADR3)
-                                                      0.091     0.148    u_regfile/g_lutram.mem1_reg_0_15_0_13/RAME_D1
+                                                      0.091     0.148    g_lutram.mem1_reg_0_15_0_13/RAME_D1
   -------------------------------------------------------------------
                          required time                         -0.148    
-                         arrival time                           0.000    
+                         arrival time                           4.000    
   -------------------------------------------------------------------
-                         slack                                 -0.148    
+                         slack                                  3.852    
 
 
 
@@ -1069,36 +1029,36 @@ Period(ns):         20.000
 Sources:            { clk }
 
 Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
-Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA/CLK
-Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA_D1/CLK
-Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB/CLK
-Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB_D1/CLK
-Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC/CLK
-Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC_D1/CLK
-Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMD/CLK
-Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMD_D1/CLK
-Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAME/CLK
-Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAME_D1/CLK
-Low Pulse Width   Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA/CLK
-Low Pulse Width   Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA/CLK
-Low Pulse Width   Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA_D1/CLK
-Low Pulse Width   Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA_D1/CLK
-Low Pulse Width   Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB/CLK
-Low Pulse Width   Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB/CLK
-Low Pulse Width   Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB_D1/CLK
-Low Pulse Width   Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB_D1/CLK
-Low Pulse Width   Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC/CLK
-Low Pulse Width   Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC/CLK
-High Pulse Width  Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA/CLK
-High Pulse Width  Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA/CLK
-High Pulse Width  Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA_D1/CLK
-High Pulse Width  Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMA_D1/CLK
-High Pulse Width  Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB/CLK
-High Pulse Width  Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB/CLK
-High Pulse Width  Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB_D1/CLK
-High Pulse Width  Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMB_D1/CLK
-High Pulse Width  Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC/CLK
-High Pulse Width  Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  u_regfile/g_lutram.mem1_reg_0_15_0_13/RAMC/CLK
+Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMA/CLK
+Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMA_D1/CLK
+Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMB/CLK
+Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMB_D1/CLK
+Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMC/CLK
+Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMC_D1/CLK
+Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMD/CLK
+Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMD_D1/CLK
+Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAME/CLK
+Min Period        n/a     RAMD32/CLK  n/a            1.064         20.000      18.936     SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAME_D1/CLK
+Low Pulse Width   Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMA/CLK
+Low Pulse Width   Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMA/CLK
+Low Pulse Width   Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMA_D1/CLK
+Low Pulse Width   Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMA_D1/CLK
+Low Pulse Width   Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMB/CLK
+Low Pulse Width   Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMB/CLK
+Low Pulse Width   Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMB_D1/CLK
+Low Pulse Width   Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMB_D1/CLK
+Low Pulse Width   Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMC/CLK
+Low Pulse Width   Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMC/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMA/CLK
+High Pulse Width  Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMA_D1/CLK
+High Pulse Width  Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMA_D1/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMB/CLK
+High Pulse Width  Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMB/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMB_D1/CLK
+High Pulse Width  Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMB_D1/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMC/CLK
+High Pulse Width  Fast    RAMD32/CLK  n/a            0.532         10.000      9.468      SLICE_X83Y288  g_lutram.mem1_reg_0_15_0_13/RAMC/CLK
 
 
 

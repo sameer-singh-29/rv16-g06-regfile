@@ -1,10 +1,10 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-| Date         : Mon Nov 23 19:43:48 2026
+| Date         : Mon Nov 30 10:27:42 2026
 | Host         : LAPTOP-I1RM572F running 64-bit major release  (build 9200)
-| Command      : report_utilization -file D:/rv16_g06/rv16_g06_regfile_B_simple/synth/fpga/out/lutram_impl_util.rpt
-| Design       : regfile_lutram_ooc
+| Command      : report_utilization -file D:/rv16_g06/submit_zcu104/synth/lutram_impl_util.rpt
+| Design       : regfile
 | Device       : xczu7ev-ffvc1156-2-e
 | Speed File   : -2
 | Design State : Routed
