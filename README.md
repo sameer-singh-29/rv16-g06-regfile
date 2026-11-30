@@ -30,9 +30,23 @@ Module owner for integration questions: Sameer Singh
 | dbg_data | out | 16 | debug read data (no bypass) |
 
 ## 3. Design
-```
-we, wa, wd --> [ 16x16 storage (FF or 3x LUTRAM) ] --> ra1/ra2 --> [ x0=0 / bypass mux ] --> rd1, rd2
-                                                   --> dbg_addr --> [ x0=0 mux ]         --> dbg_data
+```mermaid
+flowchart LR
+    WR(["we, wa, wd, clk, rst"]) -->|"posedge clk: rst / we=1, wa != 0"| REG["16x16 Storage (FF or 3x LUTRAM)"]
+    RA1(["ra1"]) --> REG
+    RA2(["ra2"]) --> REG
+    DBGA(["dbg_addr"]) --> REG
+
+    REG -->|"r1_raw"| MUX1["x0=0 / Bypass Mux (Port 1)"]
+    WR -.->|"wd (we=1, wa == ra1, ra1 != 0)"| MUX1
+    MUX1 --> RD1(["rd1"])
+
+    REG -->|"r2_raw"| MUX2["x0=0 / Bypass Mux (Port 2)"]
+    WR -.->|"wd (we=1, wa == ra2, ra2 != 0)"| MUX2
+    MUX2 --> RD2(["rd2"])
+
+    REG -->|"dbg_raw"| MUXD["x0=0 Mux (Debug, no bypass)"]
+    MUXD --> DBGD(["dbg_data"])
 ```
 
 Writes happen on posedge `clk` when `we=1` and `wa != 0`. Reads on `rd1` and `rd2` are combinational: `x0` always returns 0, and if `we=1` with `wa == ra` (for non-zero `ra`), `wd` is bypassed directly to the output to avoid the WB-to-ID hazard. `dbg_data` reads the stored register value with no bypass.
