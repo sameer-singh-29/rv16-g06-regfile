@@ -1,0 +1,9 @@
+# Simulation outputs
+sim
+*.vcd
+
+# Vivado / tool logs and checkpoints
+*.log
+*.jou
+.Xil/
+*.dcp
